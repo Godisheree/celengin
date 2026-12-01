@@ -13,6 +13,7 @@ src-tauri/gen/
 # berkas lokal
 *.log
 *.db
+build-artifacts/
 *.db-wal
 *.db-shm
 .DS_Store
