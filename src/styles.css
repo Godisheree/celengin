@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+/* Figr Design System - Finance Tracker */
+:root {
+  --bg: #f6f7f6;
+  --surface: #ffffff;
+  --surface-2: #fbfcfb;
+  --surface-dark: #16211d;
+  --surface-dark-2: #22322c;
+  --border: #e9ebe9;
+  --border-soft: #f0f2f0;
+  --fg: #16201c;
+  --fg-soft: #5a615c;
+  --fg-muted: #8b938d;
+  --dark-fg: #ffffff;
+  --dark-fg-muted: #9db0a7;
+  --dark-fg-soft: #8fa39a;
+  --expense: #d2574e;
+  --expense-soft: #faf0ef;
+
+  /* Category colors */
+  --cat-blue: #4f6fb5;
+  --cat-blue-soft: #eef2fb;
+  --cat-amber: #c98a3c;
+  --cat-amber-soft: #fbf3ea;
+  --cat-emerald: #15a05f;
+  --cat-emerald-soft: #eef7f1;
+  --cat-violet: #7c6bb0;
+  --cat-violet-soft: #f1eefb;
+  --cat-rose: #c95f7a;
+  --cat-rose-soft: #fbeef2;
+  --cat-teal: #3c9b96;
+  --cat-teal-soft: #e9f5f4;
+  --cat-orange: #cf7b46;
+  --cat-orange-soft: #fbf0e9;
+  --cat-sky: #4596b5;
+  --cat-sky-soft: #e9f3f7;
+  --cat-slate: #6b7785;
+  --cat-slate-soft: #eef1f4;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(16, 32, 28, 0.04);
+}
+
+/* ── Dark Theme ── */
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --surface-dark: #1c2a33;
+  --surface-dark-2: #2a3b44;
+  --border: #30363d;
+  --border-soft: #21262d;
+  --fg: #e6edf3;
+  --fg-soft: #8b949e;
+  --fg-muted: #6e7681;
+  --dark-fg: #e6edf3;
+  --dark-fg-muted: #8b949e;
+  --dark-fg-soft: #8b949e;
+  --expense: #f85149;
+  --expense-soft: #2d1215;
+
+  /* Category colors (dark) */
+  --cat-blue: #58a6ff;
+  --cat-blue-soft: #121d2b;
+  --cat-amber: #d29922;
+  --cat-amber-soft: #211a0e;
+  --cat-emerald: #3fb950;
+  --cat-emerald-soft: #122117;
+  --cat-violet: #bc8cff;
+  --cat-violet-soft: #1e1529;
+  --cat-rose: #f778ba;
+  --cat-rose-soft: #271520;
+  --cat-teal: #56d4c8;
+  --cat-teal-soft: #0e2321;
+  --cat-orange: #f0883e;
+  --cat-orange-soft: #271a0e;
+  --cat-sky: #58a6ff;
+  --cat-sky-soft: #121d2b;
+  --cat-slate: #8b949e;
+  --cat-slate-soft: #1c2128;
+
+  /* Shadows (dark) */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Accent: Emerald (default) ── */
+:root,
+[data-accent="emerald"] {
+  --brand: #0e9f6e;
+  --brand-strong: #0c8a60;
+  --brand-soft: #eef7f1;
+  --income: #15a05f;
+  --income-soft: #eef7f1;
+  --surface-accent: #16211d;
+  --surface-accent-2: #22322c;
+  --shadow-fab: 0 6px 16px rgba(14, 159, 110, 0.32);
+}
+
+[data-theme="dark"][data-accent="emerald"],
+[data-theme="dark"]:not([data-accent]) {
+  --brand: #3fb950;
+  --brand-strong: #56d364;
+  --brand-soft: #122117;
+  --income: #3fb950;
+  --income-soft: #122117;
+  --surface-accent: #1c2a33;
+  --surface-accent-2: #2a3b44;
+  --shadow-fab: 0 6px 16px rgba(63, 185, 80, 0.2);
+}
+
+/* ── Accent: Blue ── */
+[data-accent="blue"] {
+  --brand: #2563eb;
+  --brand-strong: #1d4ed8;
+  --brand-soft: #eff6ff;
+  --income: #2563eb;
+  --income-soft: #eff6ff;
+  --surface-accent: #1e293b;
+  --surface-accent-2: #293548;
+  --shadow-fab: 0 6px 16px rgba(37, 99, 235, 0.32);
+}
+
+[data-theme="dark"][data-accent="blue"] {
+  --brand: #58a6ff;
+  --brand-strong: #79b8ff;
+  --brand-soft: #0d1d33;
+  --income: #58a6ff;
+  --income-soft: #0d1d33;
+  --surface-accent: #0f1d33;
+  --surface-accent-2: #1a2d4d;
+  --shadow-fab: 0 6px 16px rgba(88, 166, 255, 0.2);
+}
+
+/* ── Accent: Violet ── */
+[data-accent="violet"] {
+  --brand: #7c3aed;
+  --brand-strong: #6d28d9;
+  --brand-soft: #f5f3ff;
+  --income: #7c3aed;
+  --income-soft: #f5f3ff;
+  --surface-accent: #1e1533;
+  --surface-accent-2: #2d2048;
+  --shadow-fab: 0 6px 16px rgba(124, 58, 237, 0.32);
+}
+
+[data-theme="dark"][data-accent="violet"] {
+  --brand: #a78bfa;
+  --brand-strong: #c4b5fd;
+  --brand-soft: #1e1533;
+  --income: #a78bfa;
+  --income-soft: #1e1533;
+  --surface-accent: #1a1030;
+  --surface-accent-2: #2d1f50;
+  --shadow-fab: 0 6px 16px rgba(167, 139, 250, 0.2);
+}
+
+/* ── Accent: Amber ── */
+[data-accent="amber"] {
+  --brand: #d97706;
+  --brand-strong: #b45309;
+  --brand-soft: #fffbeb;
+  --income: #d97706;
+  --income-soft: #fffbeb;
+  --surface-accent: #271a0e;
+  --surface-accent-2: #3d2a16;
+  --shadow-fab: 0 6px 16px rgba(217, 119, 6, 0.32);
+}
+
+[data-theme="dark"][data-accent="amber"] {
+  --brand: #fbbf24;
+  --brand-strong: #fcd34d;
+  --brand-soft: #271a0e;
+  --income: #fbbf24;
+  --income-soft: #271a0e;
+  --surface-accent: #271a0e;
+  --surface-accent-2: #3d2a16;
+  --shadow-fab: 0 6px 16px rgba(251, 191, 36, 0.2);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-2: var(--surface-dark-2);
+  --color-surface-accent: var(--surface-accent);
+  --color-surface-accent-2: var(--surface-accent-2);
+  --color-line: var(--border);
+  --color-line-soft: var(--border-soft);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-muted: var(--fg-muted);
+  --color-dark-fg: var(--dark-fg);
+  --color-dark-fg-muted: var(--dark-fg-muted);
+  --color-dark-fg-soft: var(--dark-fg-soft);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-income: var(--income);
+  --color-income-soft: var(--income-soft);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-soft);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Allow text selection only in inputs */
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Tabular numbers for financial data */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Modal slide-up animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Animations ── */
+
+/* Fade-in-up: elements slide up while fading in (GPU-accelerated) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Simple fade-in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Mobile Animations (optimized for low-end devices) ── */
+/* GPU-only: transform + opacity, short distance, fast duration */
+.animate-fade-up {
+  animation: fadeInUp 0.28s ease-out;
+  will-change: transform, opacity;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out;
+  will-change: opacity;
+}
+
+.mobile-delay-1 { animation-delay: 0.06s; }
+.mobile-delay-2 { animation-delay: 0.12s; }
+
+/* Remove will-change after animation finishes to free GPU memory */
+.animate-fade-up,
+.animate-fade-in {
+  animation-fill-mode: none;
+}
+
+/* ── Desktop Overrides ── */
+@media (min-width: 1024px) {
+  /* Desktop: longer distance, slower, more stagger steps */
+  @keyframes fadeInUpDesktop {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeInUpDesktop 0.5s ease-out;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .mobile-delay-1 { animation-delay: 0.08s; }
+  .mobile-delay-2 { animation-delay: 0.16s; }
+  .mobile-delay-3 { animation-delay: 0.24s; }
+  .mobile-delay-4 { animation-delay: 0.32s; }
+
+  /* Month content transition (desktop only) */
+  .month-fade {
+    animation: fadeIn 0.25s ease-out;
+  }
+
+  /* Sidebar nav smooth transitions */
+  .nav-item {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  .nav-item:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ── Accessibility: respect prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .month-fade {
+    animation: none !important;
+  }
+}
+
+/* Legacy aliases (backwards compat) */
+@media (min-width: 1024px) {
+  .lg-animate-fade-in-up { animation: fadeInUp 0.5s ease-out; }
+  .lg-animate-fade-in { animation: fadeIn 0.4s ease-out; }
+  .lg-delay-1 { animation-delay: 0.08s; }
+  .lg-delay-2 { animation-delay: 0.16s; }
+  .lg-delay-3 { animation-delay: 0.24s; }
+  .lg-delay-4 { animation-delay: 0.32s; }
+  .lg-month-fade { animation: fadeIn 0.25s ease-out; }
+  .lg-nav-item {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  .lg-nav-item:active { transform: scale(0.97); }
+}

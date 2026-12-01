@@ -1,0 +1,21 @@
+# dependensi
+node_modules/
+
+# build frontend
+dist/
+
+# build rust
+src-tauri/target/
+
+# proyek android/ios hasil generate (`npx tauri android init`)
+src-tauri/gen/
+
+# berkas lokal
+*.log
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+.env
+.env.*
+*.tsbuildinfo
